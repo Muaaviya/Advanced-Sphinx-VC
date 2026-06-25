@@ -22,7 +22,10 @@ const Navigation = () => {
     { label: "FAQ", href: "#faq" },
   ];
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     e.preventDefault();
     setIsOpen(false);
     const element = document.querySelector(href);
@@ -35,7 +38,9 @@ const Navigation = () => {
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "backdrop-blur-xl bg-white/70 shadow-sm" : "bg-transparent"
+          isScrolled
+            ? "backdrop-blur-xl bg-white/70 shadow-sm"
+            : "bg-transparent"
         }`}
       >
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -74,7 +79,9 @@ const Navigation = () => {
       {/* Mobile Menu Tray */}
       <div
         className={`fixed inset-0 z-50 md:hidden transition-opacity duration-300 ${
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          isOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
       >
         {/* Backdrop */}

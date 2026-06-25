@@ -14,7 +14,7 @@ const Pricing = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     const elements = sectionRef.current?.querySelectorAll(".fade-element");
@@ -68,11 +68,7 @@ const Pricing = () => {
   ];
 
   return (
-    <section
-      id="pricing"
-      ref={sectionRef}
-      className="py-24 px-4"
-    >
+    <section id="pricing" ref={sectionRef} className="py-24 px-4">
       <div className="container mx-auto max-w-6xl">
         <div className="fade-element text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-light tracking-tight mb-4">
@@ -88,7 +84,9 @@ const Pricing = () => {
             <div
               key={index}
               className={`fade-element glass-card p-8 rounded-3xl hover:bg-white/20 transition-all duration-300 relative ${
-                plan.recommended ? "ring-2 ring-primary shadow-[0_0_40px_hsl(var(--glow-primary)/0.3)]" : ""
+                plan.recommended
+                  ? "ring-2 ring-primary shadow-[0_0_40px_hsl(var(--glow-primary)/0.3)]"
+                  : ""
               }`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >

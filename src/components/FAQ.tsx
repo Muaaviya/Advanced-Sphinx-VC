@@ -18,7 +18,7 @@ const FAQ = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     if (sectionRef.current) {
@@ -57,11 +57,7 @@ const FAQ = () => {
   ];
 
   return (
-    <section
-      id="faq"
-      ref={sectionRef}
-      className="fade-element py-24 px-4"
-    >
+    <section id="faq" ref={sectionRef} className="fade-element py-24 px-4">
       <div className="container mx-auto max-w-3xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-light tracking-tight mb-4">

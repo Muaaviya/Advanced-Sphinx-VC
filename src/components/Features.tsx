@@ -13,7 +13,7 @@ const Features = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     const elements = sectionRef.current?.querySelectorAll(".fade-element");
@@ -50,7 +50,11 @@ const Features = () => {
   ];
 
   return (
-    <section id="features" ref={sectionRef} className="pt-8 pb-24 px-4 gradient-bg relative">
+    <section
+      id="features"
+      ref={sectionRef}
+      className="pt-8 pb-24 px-4 gradient-bg relative"
+    >
       <div className="container mx-auto max-w-6xl">
         <div className="fade-element text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-light tracking-tight mb-4">
