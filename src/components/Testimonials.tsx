@@ -14,7 +14,7 @@ const Testimonials = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     if (sectionRef.current) {
@@ -78,10 +78,7 @@ const Testimonials = () => {
               style={{ transform: `translateX(-${activeIndex * 100}%)` }}
             >
               {testimonials.map((testimonial, index) => (
-                <div
-                  key={index}
-                  className="min-w-full px-4"
-                >
+                <div key={index} className="min-w-full px-4">
                   <div className="glass-card p-12 rounded-3xl text-center">
                     <div className="flex justify-center mb-4">
                       {[...Array(testimonial.rating)].map((_, i) => (
@@ -102,7 +99,9 @@ const Testimonials = () => {
                       </p>
                     </div>
                     <p className="font-medium">{testimonial.name}</p>
-                    <p className="text-sm text-subtle">{testimonial.location}</p>
+                    <p className="text-sm text-subtle">
+                      {testimonial.location}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -116,9 +115,7 @@ const Testimonials = () => {
                 key={index}
                 onClick={() => setActiveIndex(index)}
                 className={`w-2 h-2 rounded-full transition-all ${
-                  index === activeIndex
-                    ? "bg-primary w-8"
-                    : "bg-primary/30"
+                  index === activeIndex ? "bg-primary w-8" : "bg-primary/30"
                 }`}
                 aria-label={`Go to testimonial ${index + 1}`}
               />

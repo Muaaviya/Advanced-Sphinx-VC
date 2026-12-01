@@ -13,7 +13,7 @@ const Features = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     const elements = sectionRef.current?.querySelectorAll(".fade-element");
@@ -50,7 +50,11 @@ const Features = () => {
   ];
 
   return (
-    <section id="features" ref={sectionRef} className="pt-8 pb-24 px-4 gradient-bg relative">
+    <section
+      id="features"
+      ref={sectionRef}
+      className="pt-8 pb-24 px-4 gradient-bg relative"
+    >
       <div className="container mx-auto max-w-6xl">
         <div className="fade-element text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-light tracking-tight mb-4">
@@ -68,7 +72,7 @@ const Features = () => {
               className="fade-element glass-card p-8 rounded-3xl hover:bg-white/20 transition-all duration-500 group relative overflow-hidden hover:shadow-[0_0_60px_hsl(var(--primary)/0.4),0_0_100px_hsl(var(--accent)/0.2)] hover:border-primary/50"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-primary to-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <feature.icon size={28} weight="light" className="text-white" />
               </div>
               <h3 className="text-2xl font-light mb-3 tracking-tight">

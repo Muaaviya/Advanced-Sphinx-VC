@@ -127,7 +127,7 @@ const Contact = () => {
               style={{ animationDelay: "0.1s" }}
             >
               <div className="glass-card p-6 rounded-3xl">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-primary to-accent flex items-center justify-center mb-4">
                   <EnvelopeSimple
                     size={24}
                     weight="light"
@@ -141,7 +141,7 @@ const Contact = () => {
               </div>
 
               <div className="glass-card p-6 rounded-3xl">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-primary to-accent flex items-center justify-center mb-4">
                   <Phone size={24} weight="light" className="text-white" />
                 </div>
                 <h3 className="text-xl font-light mb-2">Phone</h3>
@@ -149,7 +149,7 @@ const Contact = () => {
               </div>
 
               <div className="glass-card p-6 rounded-3xl">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-primary to-accent flex items-center justify-center mb-4">
                   <MapPin size={24} weight="light" className="text-white" />
                 </div>
                 <h3 className="text-xl font-light mb-2">Office</h3>

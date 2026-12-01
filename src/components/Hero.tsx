@@ -15,7 +15,7 @@ const Hero = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     const elements = sectionRef.current?.querySelectorAll(".fade-element");
@@ -35,7 +35,7 @@ const Hero = () => {
       </div>
 
       {/* Gradient Overlay for smooth transition */}
-      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-b from-transparent via-background/50 to-background z-[5]" />
+      <div className="absolute bottom-0 left-0 right-0 h-48 bg-linear-to-b from-transparent via-background/50 to-background z-[5]" />
 
       <div className="container mx-auto max-w-7xl relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -67,7 +67,7 @@ const Hero = () => {
             <h1 className="text-5xl md:text-7xl font-light tracking-tighter leading-tight">
               Discover Luxury
               <br />
-              <span className="font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              <span className="font-semibold bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">
                 Savings Together
               </span>
             </h1>
@@ -95,7 +95,7 @@ const Hero = () => {
           {/* Right Column - Mockup Image */}
           <div className="fade-element">
             <div className="relative max-w-lg mx-auto ">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/30 blur-3xl rounded-full" />
+              <div className="absolute inset-0 bg-linear-to-br from-primary/30 to-accent/30 blur-3xl rounded-full" />
               <img
                 src={mockupImage}
                 alt="Advanced Sphinx App Interface"

@@ -12,7 +12,7 @@ const Mission = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     if (sectionRef.current) {
@@ -23,10 +23,7 @@ const Mission = () => {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="fade-element py-24 px-4 gradient-bg"
-    >
+    <section ref={sectionRef} className="fade-element py-24 px-4 gradient-bg">
       <div className="container mx-auto max-w-4xl text-center">
         <h2 className="text-4xl md:text-5xl font-light tracking-tight mb-8">
           Our <span className="font-semibold">Mission</span>
