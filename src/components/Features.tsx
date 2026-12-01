@@ -72,7 +72,7 @@ const Features = () => {
               className="fade-element glass-card p-8 rounded-3xl hover:bg-white/20 transition-all duration-500 group relative overflow-hidden hover:shadow-[0_0_60px_hsl(var(--primary)/0.4),0_0_100px_hsl(var(--accent)/0.2)] hover:border-primary/50"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-primary to-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <feature.icon size={28} weight="light" className="text-white" />
               </div>
               <h3 className="text-2xl font-light mb-3 tracking-tight">

@@ -39,11 +39,11 @@ const Navigation = () => {
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "backdrop-blur-xl bg-white/70 shadow-sm"
+            ? "backdrop-blur-xl bg-white/70 shadow-xs"
             : "bg-transparent"
         }`}
       >
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto max-w-[1400px] px-4 py-4 flex items-center justify-between">
           <a href="/" className="text-2xl font-semibold tracking-tight">
             Advanced Sphinx
           </a>
@@ -86,7 +86,7 @@ const Navigation = () => {
       >
         {/* Backdrop */}
         <div
-          className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/50 backdrop-blur-xs"
           onClick={() => setIsOpen(false)}
         />
 

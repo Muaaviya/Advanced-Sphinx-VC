@@ -19,7 +19,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         neumorphic:
-          "bg-gradient-to-br from-white to-gray-50 text-foreground shadow-[6px_6px_12px_rgba(163,177,198,0.4),-6px_-6px_12px_rgba(255,255,255,0.8)] hover:shadow-[inset_2px_2px_4px_rgba(163,177,198,0.3),inset_-2px_-2px_4px_rgba(255,255,255,0.7),0_0_20px_hsl(var(--glow-primary)/0.4)] hover:scale-[0.98] active:shadow-[inset_4px_4px_8px_rgba(163,177,198,0.4),inset_-4px_-4px_8px_rgba(255,255,255,0.8)]",
+          "bg-linear-to-br from-white to-gray-50 text-foreground shadow-[6px_6px_12px_rgba(163,177,198,0.4),-6px_-6px_12px_rgba(255,255,255,0.8)] hover:shadow-[inset_2px_2px_4px_rgba(163,177,198,0.3),inset_-2px_-2px_4px_rgba(255,255,255,0.7),0_0_20px_hsl(var(--glow-primary)/0.4)] hover:scale-[0.98] active:shadow-[inset_4px_4px_8px_rgba(163,177,198,0.4),inset_-4px_-4px_8px_rgba(255,255,255,0.8)]",
         glass:
           "glass-card text-foreground hover:bg-white/20 hover:shadow-[0_0_30px_hsl(var(--glow-primary)/0.3)]",
       },
