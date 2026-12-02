@@ -1,129 +1,202 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { List, X } from "@phosphor-icons/react";
-import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
+
+const navLinks = [
+  { label: "Program", to: "/#program" },
+  { label: "Membership", to: "/#membership" },
+  { label: "The house", to: "/#house" },
+  { label: "Questions", to: "/#questions" },
+];
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { label: "Features", href: "#features" },
-    { label: "Testimonials", href: "#testimonials" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Team", href: "#team" },
-    { label: "FAQ", href: "#faq" },
-  ];
-
-  const handleLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-  ) => {
-    e.preventDefault();
     setIsOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 0);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsOpen(false);
+        window.setTimeout(() => menuButtonRef.current?.focus(), 0);
+        return;
+      }
+
+      if (event.key !== "Tab" || !panelRef.current) return;
+
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
+
+  const dismissMenu = () => {
+    setIsOpen(false);
+    window.setTimeout(() => menuButtonRef.current?.focus(), 0);
   };
 
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "backdrop-blur-xl bg-white/70 shadow-xs"
-            : "bg-transparent"
-        }`}
+    <header className="sticky top-0 z-50 border-b border-gold/40 bg-wine-deep">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:bg-paper focus:px-4 focus:py-3 focus:text-[0.6875rem] focus:font-medium focus:uppercase focus:tracking-[0.16em] focus:text-ink focus-visible:outline-rubric"
       >
-        <div className="container mx-auto max-w-[1400px] px-4 py-4 flex items-center justify-between">
-          <a href="/" className="text-2xl font-semibold tracking-tight">
-            Advanced Sphinx
-          </a>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className="text-sm font-light text-subtle hover:text-foreground transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <Button variant="neumorphic" size="sm">
-              Subscribe
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(true)}
-            className="md:hidden p-2"
-            aria-label="Open menu"
-          >
-            <List size={24} weight="light" />
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Tray */}
-      <div
-        className={`fixed inset-0 z-50 md:hidden transition-opacity duration-300 ${
-          isOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
-      >
-        {/* Backdrop */}
-        <div
-          className="absolute inset-0 bg-black/50 backdrop-blur-xs"
-          onClick={() => setIsOpen(false)}
-        />
-
-        {/* Menu Tray */}
-        <div
-          className={`absolute right-0 top-0 bottom-0 w-3/4 max-w-sm bg-white shadow-2xl transition-transform duration-300 ${
-            isOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+        Skip to content
+      </a>
+      <div className="mx-auto flex min-h-[74px] w-full max-w-[1180px] items-center justify-between gap-6 px-5 sm:px-6">
+        <Link
+          to="/"
+          className="flex min-h-11 items-center gap-2 text-[1.05rem] tracking-[0.06em] text-paper"
+          aria-label="Advanced Sphinx, home"
         >
-          <div className="p-6">
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 p-2"
-              aria-label="Close menu"
-            >
-              <X size={24} weight="light" />
-            </button>
+          <span className="font-display">Advanced</span>
+          <span className="font-display text-gold">Sphinx</span>
+        </Link>
 
-            <div className="mt-16 flex flex-col gap-6">
+        <p className="folio hidden text-gold lg:block">
+          Season 2026 · Members&rsquo; edition
+        </p>
+
+        <div className="hidden items-center gap-7 md:flex">
+          <nav aria-label="Primary">
+            <ul className="flex items-center gap-7">
               {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className="text-lg font-light text-foreground hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </a>
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="flex min-h-11 items-center text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-paper/70 transition-colors underline-offset-4 hover:text-gold hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-              <Button variant="neumorphic" className="mt-4">
-                Subscribe
-              </Button>
+            </ul>
+          </nav>
+          <Link
+            to="/contact"
+            className="flex min-h-11 items-center border border-gold/70 px-4 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-gold transition-colors hover:bg-gold hover:text-wine-deep"
+          >
+            Request access
+          </Link>
+        </div>
+
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="flex min-h-11 min-w-11 items-center justify-center border border-gold/50 text-gold md:hidden"
+          aria-label="Open menu"
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+        >
+          <List size={22} weight="light" aria-hidden="true" />
+        </button>
+      </div>
+
+      {isOpen && (
+        <div className="fixed inset-0 z-[60] md:hidden">
+          <button
+            type="button"
+            className="absolute inset-0 h-full w-full cursor-default bg-wine-deep/80"
+            onClick={dismissMenu}
+            aria-label="Close menu"
+            tabIndex={-1}
+          />
+          <div
+            ref={panelRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col bg-paper px-6 py-6 text-ink shadow-[-18px_0_50px_rgba(0,0,0,0.35)]"
+          >
+            <div className="flex items-center justify-between border-b border-ink/25 pb-4">
+              <span className="folio text-gold-deep">Menu</span>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={dismissMenu}
+                className="flex min-h-11 min-w-11 items-center justify-center border border-ink/25 text-ink"
+                aria-label="Close menu"
+              >
+                <X size={22} weight="light" aria-hidden="true" />
+              </button>
             </div>
+
+            <nav aria-label="Mobile" className="mt-8">
+              <ul className="flex flex-col">
+                {navLinks.map((link, index) => (
+                  <li key={link.to} className="border-b border-ink/15">
+                    <Link
+                      to={link.to}
+                      onClick={closeMenu}
+                      className="flex min-h-14 items-center justify-between gap-4 font-display text-2xl text-ink"
+                    >
+                      <span>{link.label}</span>
+                      <span className="folio text-gold-deep">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <Link
+              to="/contact"
+              onClick={closeMenu}
+              className="mt-8 flex min-h-12 items-center justify-center bg-rubric px-5 text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-paper transition-colors hover:bg-ink"
+            >
+              Request access
+            </Link>
+
+            <p className="mt-auto border-t border-ink/20 pt-4 text-xs leading-relaxed text-ink-soft">
+              Illustrative demo. No real bookings, payments, or endorsements.
+            </p>
           </div>
         </div>
-      </div>
-    </>
+      )}
+    </header>
   );
 };
 

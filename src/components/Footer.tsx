@@ -1,123 +1,112 @@
-import {
-  LinkedinLogo,
-  TwitterLogo,
-  InstagramLogo,
-  FacebookLogo,
-} from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="py-16 px-4 bg-white/40 backdrop-blur-xs">
-      <div className="container mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+    <footer className="border-t border-gold/40 bg-wine-deep px-5 pb-8 pt-14 sm:px-6">
+      <div className="mx-auto max-w-[1180px]">
+        <div className="grid gap-10 border-b border-gold/25 pb-12 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
-            <h3 className="text-xl font-semibold mb-4">Advanced Sphinx</h3>
-            <p className="text-sm text-subtle font-light leading-relaxed">
-              AI-powered discount discovery for couples seeking glamorous
-              experiences.
+            <Link
+              to="/"
+              className="inline-flex min-h-11 items-center gap-2 font-display text-xl tracking-[0.06em] text-paper"
+            >
+              Advanced <span className="text-gold">Sphinx</span>
+            </Link>
+            <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-paper/75">
+              A fictional house for rare rooms, private tables, and passages
+              worth the journey.
             </p>
           </div>
 
           <div>
-            <h4 className="font-medium mb-4">Product</h4>
-            <ul className="space-y-2">
+            <h2 className="folio text-gold">The programme</h2>
+            <ul className="mt-4 space-y-2">
               <li>
-                <a
-                  href="#features"
-                  className="text-sm text-subtle hover:text-foreground transition-colors font-light"
+                <Link
+                  to="/#program"
+                  className="flex min-h-11 items-center text-sm text-paper/70 underline-offset-4 hover:text-paper hover:underline"
                 >
-                  Features
-                </a>
+                  This season
+                </Link>
               </li>
               <li>
-                <a
-                  href="#pricing"
-                  className="text-sm text-subtle hover:text-foreground transition-colors font-light"
+                <Link
+                  to="/#membership"
+                  className="flex min-h-11 items-center text-sm text-paper/70 underline-offset-4 hover:text-paper hover:underline"
                 >
-                  Pricing
-                </a>
+                  Membership
+                </Link>
               </li>
               <li>
-                <a
-                  href="#testimonials"
-                  className="text-sm text-subtle hover:text-foreground transition-colors font-light"
+                <Link
+                  to="/#questions"
+                  className="flex min-h-11 items-center text-sm text-paper/70 underline-offset-4 hover:text-paper hover:underline"
                 >
-                  Testimonials
-                </a>
+                  Questions
+                </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-medium mb-4">Company</h4>
-            <ul className="space-y-2">
+            <h2 className="folio text-gold">The house</h2>
+            <ul className="mt-4 space-y-2">
               <li>
-                <a
-                  href="#team"
-                  className="text-sm text-subtle hover:text-foreground transition-colors font-light"
+                <Link
+                  to="/#house"
+                  className="flex min-h-11 items-center text-sm text-paper/70 underline-offset-4 hover:text-paper hover:underline"
                 >
-                  Team
-                </a>
+                  Who keeps it
+                </Link>
               </li>
               <li>
                 <Link
                   to="/contact"
-                  className="text-sm text-subtle hover:text-foreground transition-colors font-light"
+                  className="flex min-h-11 items-center text-sm text-paper/70 underline-offset-4 hover:text-paper hover:underline"
                 >
-                  Contact
+                  Correspondence
                 </Link>
               </li>
               <li>
                 <Link
                   to="/terms"
-                  className="text-sm text-subtle hover:text-foreground transition-colors font-light"
+                  className="flex min-h-11 items-center text-sm text-paper/70 underline-offset-4 hover:text-paper hover:underline"
                 >
-                  Terms of Service
+                  Terms of the season
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-medium mb-4">Connect</h4>
-            <div className="flex gap-4">
+            <h2 className="folio text-gold">Written to</h2>
+            <p className="mt-4 text-sm leading-relaxed text-paper/70">
+              The concierge reads on weekdays.
+              <br />
               <a
-                href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="LinkedIn"
+                href="mailto:concierge@advancedsphinx.example"
+                className="text-paper underline decoration-gold/60 underline-offset-4 hover:text-gold"
               >
-                <LinkedinLogo size={24} weight="light" />
+                concierge@advancedsphinx.example
               </a>
-              <a
-                href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Twitter"
-              >
-                <TwitterLogo size={24} weight="light" />
-              </a>
-              <a
-                href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Instagram"
-              >
-                <InstagramLogo size={24} weight="light" />
-              </a>
-              <a
-                href="#"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Facebook"
-              >
-                <FacebookLogo size={24} weight="light" />
-              </a>
-            </div>
+            </p>
+            <p className="mt-4 text-xs leading-relaxed text-paper/65">
+              The address is illustrative and uses a reserved domain.
+            </p>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border">
-          <p className="text-center text-sm text-subtle font-light">
-            © {new Date().getFullYear()} Advanced Sphinx. All rights reserved.
+        <div className="flex flex-col gap-3 pt-6 text-xs text-paper/65 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} Advanced Sphinx. Illustrative
+            demo. No real bookings, payments, or endorsements.
           </p>
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center underline decoration-gold/50 underline-offset-4 hover:text-gold"
+          >
+            Back to the cover
+          </Link>
         </div>
       </div>
     </footer>
