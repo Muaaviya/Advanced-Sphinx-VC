@@ -164,36 +164,65 @@
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-@keyframes book-open {
+.motion-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.motion-word {
+  display: inline-block;
+}
+
+@keyframes menu-panel-in {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.985);
+    transform: translateX(28px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateX(0);
   }
 }
 
-@keyframes ribbon-drop {
+@keyframes menu-overlay-in {
   from {
     opacity: 0;
-    transform: translate(-50%, -20px);
   }
 
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes success-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .book-enter {
-    animation: book-open 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  [data-magnetic],
+  [data-mouse-depth] {
+    will-change: transform;
   }
 
-  .ribbon-enter {
-    animation: ribbon-drop 700ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+  .menu-panel-enter {
+    animation: menu-panel-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .menu-overlay-enter {
+    animation: menu-overlay-in 300ms ease-out both;
+  }
+
+  .success-panel-enter {
+    animation: success-panel-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }

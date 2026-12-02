@@ -58,16 +58,25 @@ const Terms = () => {
         <div className="mx-auto max-w-[940px] bg-paper text-ink shadow-[0_28px_70px_rgba(0,0,0,0.35)]">
           <div className="p-6 sm:p-10 lg:p-14">
             <div className="border-b border-ink/30 pb-8">
-              <h1 className="max-w-[13ch] font-display text-[clamp(2.6rem,5vw,4.3rem)] leading-[0.94] tracking-[-0.03em]">
+              <h1
+                data-motion-text="words"
+                className="max-w-[13ch] font-display text-[clamp(2.6rem,5vw,4.3rem)] leading-[0.94] tracking-[-0.03em]"
+              >
                 The small print, set plainly
               </h1>
-              <p className="mt-4 text-[0.6875rem] uppercase tracking-[0.14em] text-ink-soft">
+              <p
+                data-reveal="fade-up"
+                className="mt-4 text-[0.6875rem] uppercase tracking-[0.14em] text-ink-soft"
+              >
                 Edition MMXXVI · December · illustrative
               </p>
             </div>
 
             <div className="mt-9 grid gap-9 lg:grid-cols-[150px_1fr] lg:gap-12">
-              <aside className="lg:sticky lg:top-24 lg:self-start">
+              <aside
+                data-reveal="fade-up"
+                className="lg:sticky lg:top-24 lg:self-start"
+              >
                 <p className="folio text-gold-deep">Read this first</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                   This page is part of a fictional demo, not a contract. It
@@ -90,6 +99,7 @@ const Terms = () => {
                 {sections.map((section) => (
                   <section
                     key={section.number}
+                    data-batch-reveal
                     className="grid grid-cols-[2.2rem_1fr] gap-3 border-t border-ink/20 py-5 first:border-t-0 first:pt-0 sm:grid-cols-[2.8rem_1fr] sm:gap-5"
                   >
                     <span className="font-display text-xl italic text-gold-deep">
@@ -106,13 +116,21 @@ const Terms = () => {
                   </section>
                 ))}
 
-                <div className="mt-8 flex flex-col gap-4 border-t border-ink/30 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="max-w-[46ch] text-xs leading-relaxed text-ink-soft">
+                <div
+                  data-reveal-group
+                  className="mt-8 flex flex-col gap-4 border-t border-ink/30 pt-6 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <p
+                    data-reveal-item
+                    className="max-w-[46ch] text-xs leading-relaxed text-ink-soft"
+                  >
                     No real booking, payment, membership, or endorsement is
                     represented anywhere on this site.
                   </p>
                   <Link
                     to="/"
+                    data-reveal-item
+                    data-magnetic="0.08"
                     className="inline-flex min-h-11 items-center justify-center border border-ink/35 px-5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
                   >
                     Back to the cover

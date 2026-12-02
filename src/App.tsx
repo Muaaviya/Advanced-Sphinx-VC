@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Motion from "./components/Motion";
 import ScrollToHash from "./components/ScrollToHash";
 import Index from "./pages/Index";
 import Contact from "./pages/Contact";
@@ -7,6 +8,7 @@ import NotFound from "./pages/NotFound";
 
 const App = () => (
   <BrowserRouter>
+    <Motion />
     <ScrollToHash />
     <Routes>
       <Route path="/" element={<Index />} />

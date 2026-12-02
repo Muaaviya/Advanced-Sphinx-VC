@@ -17,16 +17,25 @@ const NotFound = () => {
         <div className="w-full max-w-[720px] bg-paper text-ink shadow-[0_28px_70px_rgba(0,0,0,0.35)]">
           <div className="grid md:grid-cols-[210px_1fr]">
             <div className="flex items-center justify-center border-b border-dashed border-ink/35 p-7 md:border-b-0 md:border-r">
-              <p className="font-display text-[5.4rem] leading-none tracking-[-0.05em] text-rubric">
+              <p
+                data-reveal="scale"
+                className="font-display text-[5.4rem] leading-none tracking-[-0.05em] text-rubric"
+              >
                 404
               </p>
             </div>
 
             <div className="p-7 sm:p-9">
-              <h1 className="max-w-[12ch] font-display text-[clamp(2.2rem,4.5vw,3.3rem)] leading-[0.98] tracking-[-0.025em]">
+              <h1
+                data-motion-text="words"
+                className="max-w-[12ch] font-display text-[clamp(2.2rem,4.5vw,3.3rem)] leading-[0.98] tracking-[-0.025em]"
+              >
                 This page has left the season.
               </h1>
-              <p className="mt-5 max-w-[48ch] text-sm leading-relaxed text-ink-soft">
+              <p
+                data-reveal="fade-up"
+                className="mt-5 max-w-[48ch] text-sm leading-relaxed text-ink-soft"
+              >
                 The address{" "}
                 <span className="break-all font-mono text-[0.75rem] text-rubric">
                   {location.pathname}
@@ -41,15 +50,22 @@ const NotFound = () => {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div
+                data-reveal-group
+                className="mt-6 flex flex-col gap-3 sm:flex-row"
+              >
                 <Link
                   to="/#program"
+                  data-reveal-item
+                  data-magnetic="0.08"
                   className="flex min-h-11 items-center justify-center bg-rubric px-5 text-center text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-ink"
                 >
                   Return to the programme
                 </Link>
                 <Link
                   to="/"
+                  data-reveal-item
+                  data-magnetic="0.08"
                   className="flex min-h-11 items-center justify-center border border-ink/35 px-5 text-center text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
                 >
                   Back to the cover

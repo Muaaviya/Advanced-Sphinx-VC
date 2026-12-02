@@ -57,11 +57,15 @@ const Questions = () => {
         <div>
           <h2
             id="questions-title"
+            data-motion-text="words"
             className="max-w-[9ch] font-display text-[clamp(2.7rem,5vw,4.2rem)] leading-[0.94] tracking-[-0.03em]"
           >
             Questions, plainly
           </h2>
-          <p className="mt-5 max-w-[40ch] text-sm leading-relaxed text-ink-soft">
+          <p
+            data-reveal="fade-up"
+            className="mt-5 max-w-[40ch] text-sm leading-relaxed text-ink-soft"
+          >
             The house prefers a direct answer to a beautiful evasion. These are
             the things a guest tends to ask before trusting the book.
           </p>
@@ -71,6 +75,7 @@ const Questions = () => {
           {questions.map((item) => (
             <details
               key={item.question}
+              data-batch-reveal
               className="group border-b border-ink/20"
             >
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 font-display text-[1.25rem] leading-tight marker:hidden [&::-webkit-details-marker]:hidden sm:text-[1.45rem]">

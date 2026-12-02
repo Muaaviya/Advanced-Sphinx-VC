@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { getLenis } from "@/lib/lenis";
 
 const ScrollToHash = () => {
   const { pathname, hash } = useLocation();
@@ -16,7 +17,12 @@ const ScrollToHash = () => {
         const target = document.getElementById(id);
         if (!target) return;
 
-        target.scrollIntoView({ block: "start" });
+        const lenis = getLenis();
+        if (lenis) {
+          lenis.scrollTo(target, { duration: 1.05 });
+        } else {
+          target.scrollIntoView({ block: "start" });
+        }
 
         if (!target.hasAttribute("tabindex")) {
           target.setAttribute("tabindex", "-1");
@@ -26,7 +32,12 @@ const ScrollToHash = () => {
       return () => window.cancelAnimationFrame(frame);
     }
 
-    window.scrollTo(0, 0);
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
 
     if (isRouteChange) {
       document.getElementById("main-content")?.focus({ preventScroll: true });

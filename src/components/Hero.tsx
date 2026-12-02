@@ -20,9 +20,13 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,rgba(194,162,90,0.10),transparent_58%)] px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:pb-20">
+    <section
+      data-hero
+      data-mouse-parallax
+      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,rgba(194,162,90,0.10),transparent_58%)] px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:pb-20"
+    >
       <div className="mx-auto max-w-[1180px]">
-        <div className="book-enter relative">
+        <div data-hero-book className="relative">
           <div className="relative grid overflow-hidden bg-paper text-ink shadow-[0_36px_80px_rgba(0,0,0,0.5)] lg:min-h-[690px] lg:grid-cols-2">
             <div
               className="pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-9 -translate-x-1/2 bg-linear-to-r from-ink/15 via-transparent to-ink/10 lg:block"
@@ -30,7 +34,8 @@ const Hero = () => {
             />
 
             <div
-              className="ribbon-enter absolute left-1/2 top-0 z-20 hidden h-[74px] w-[26px] -translate-x-1/2 bg-rubric lg:block"
+              data-hero-ribbon
+              className="absolute left-1/2 top-0 z-20 hidden h-[74px] w-[26px] -translate-x-1/2 bg-rubric lg:block"
               style={{
                 clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%)",
               }}
@@ -38,16 +43,26 @@ const Hero = () => {
             />
 
             <div className="relative z-[1] flex flex-col px-6 py-8 sm:px-10 sm:py-10 lg:px-[54px] lg:py-[44px]">
-              <h1 className="mb-4 text-[clamp(3.25rem,5.2vw,4.875rem)] font-normal leading-[0.94] tracking-[-0.035em] text-ink">
+              <h1
+                data-hero-title
+                className="mb-4 text-[clamp(3.25rem,5.2vw,4.875rem)] font-normal leading-[0.94] tracking-[-0.035em] text-ink"
+              >
                 The art of <em className="text-rubric">arriving</em>
               </h1>
 
-              <p className="mb-6 max-w-[39ch] font-sans text-sm leading-relaxed text-ink-soft">
+              <p
+                data-hero-copy
+                className="mb-6 max-w-[39ch] font-sans text-sm leading-relaxed text-ink-soft"
+              >
                 A season of rare rooms, private tables, and passages worth the
                 journey. Members see the rate before the world does.
               </p>
 
-              <figure className="border border-ink bg-paper-deep p-[9px]">
+              <figure
+                data-hero-plate
+                data-mouse-depth="0.012"
+                className="border border-ink bg-paper-deep p-[9px]"
+              >
                 <SeasonPlate className="h-[196px] w-full sm:h-[244px]" />
                 <figcaption className="folio flex flex-wrap items-center justify-between gap-2 pt-2 text-gold-deep">
                   <span>Plate I — Costa Aurelia, morning</span>
@@ -70,7 +85,11 @@ const Hero = () => {
                 {seasonEntries.slice(0, 5).map((entry) => {
                   const isSelected = entry.id === selected.id;
                   return (
-                    <li key={entry.id} className="border-t border-ink/30">
+                    <li
+                      key={entry.id}
+                      data-hero-row
+                      className="border-t border-ink/30"
+                    >
                       <button
                         type="button"
                         onClick={() => selectEntry(entry)}
@@ -115,6 +134,7 @@ const Hero = () => {
 
               <div
                 id={stubId}
+                data-hero-stub
                 aria-live="polite"
                 className="relative mt-5 grid gap-3 border border-ink/20 bg-paper-deep px-4 py-3 sm:grid-cols-[1fr_190px] lg:mt-auto"
               >
@@ -143,6 +163,7 @@ const Hero = () => {
                   </p>
                   <Link
                     to={`/contact?experience=${selected.id}`}
+                    data-magnetic="0.08"
                     className="flex min-h-12 items-center justify-center bg-rubric px-4 text-center text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-ink"
                   >
                     Reserve seats
@@ -153,7 +174,10 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="folio mt-4 flex flex-col gap-2 text-paper/70 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          data-hero-footnote
+          className="folio mt-4 flex flex-col gap-2 text-paper/70 sm:flex-row sm:items-center sm:justify-between"
+        >
           <span>Illustrative saving: {saving}%</span>
           <span>Illustrative season · demo fares</span>
           <span>Programme MMXXVI</span>
