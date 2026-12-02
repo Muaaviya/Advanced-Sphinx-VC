@@ -180,7 +180,9 @@ const Contact = () => {
                   aria-live="polite"
                   className="scroll-mt-24"
                 >
-                  <p className="folio text-gold-deep">Received · for the desk</p>
+                  <p className="folio text-gold-deep">
+                    Received · for the desk
+                  </p>
                   <h2
                     ref={successRef}
                     tabIndex={-1}

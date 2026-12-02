@@ -41,9 +41,7 @@ const House = () => {
             The name is the only real asset. No staff, credentials, properties,
             or affiliations are claimed.
           </p>
-          <p className="folio mt-8 text-gold">
-            By correspondence · MMXXVI
-          </p>
+          <p className="folio mt-8 text-gold">By correspondence · MMXXVI</p>
         </div>
 
         <div className="border-t border-gold/35">

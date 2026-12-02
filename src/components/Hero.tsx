@@ -77,9 +77,7 @@ const Hero = () => {
                         aria-pressed={isSelected}
                         aria-controls={stubId}
                         className={`grid w-full grid-cols-[2.7rem_minmax(0,1fr)_4.75rem] items-baseline gap-3 px-1 py-3 text-left transition-colors ${
-                          isSelected
-                            ? "bg-rubric/5"
-                            : "hover:bg-paper-deep/70"
+                          isSelected ? "bg-rubric/5" : "hover:bg-paper-deep/70"
                         }`}
                       >
                         <span className="font-sans text-[0.6875rem] uppercase tracking-[0.08em] text-rubric">

@@ -127,6 +127,7 @@ The material language is paper, ink, wine, and muted gold. Depth comes from the 
 Motion is restrained and material: the book settles into place once, the ribbon drops once. Interaction states are quick, legible, and quiet. The result should feel composed enough for a programme and honest enough for a demo.
 
 **Key Characteristics:**
+
 - One open-book hero with a central gutter and a perforated ticket stub.
 - A season-programme information model, not a product grid.
 - Public and members' rates shown together, with the public rate struck.
@@ -138,13 +139,16 @@ Motion is restrained and material: the book settles into place once, the ribbon 
 The palette is wine-dark ground, warm paper, ink, and restrained gold. It should feel like a privately printed book, not a luxury checkout.
 
 ### Primary
+
 - **Rubric Red** (#7a1724): The action and selection color on paper. Used for selected programme titles, primary buttons, the ribbon, error text, and the italic word in the h1. On paper it carries the strongest semantic weight.
 
 ### Secondary
+
 - **Muted Gold** (#c2a25a): The house's metallic note. Used for rules, small caps on dark surfaces, focus rings on dark, and the "Sphinx" wordmark. It is an accent, not a background wash.
 - **Deep Gold** (#6f4b27): The reading gold for small text on paper. Used for folio labels, plate captions, ticket codes, and quiet metadata where #c2a25a would lose contrast.
 
 ### Neutral
+
 - **Warm Paper** (#f3ead6): Primary light surface and the page of the book.
 - **Paper Deep** (#e6d9bd): Secondary page, ticket stub, and tonal banding.
 - **Paper Shade** (#d7c7a6): Supporting paper tone for subtle layering and hover.
@@ -154,6 +158,7 @@ The palette is wine-dark ground, warm paper, ink, and restrained gold. It should
 - **Soft Ink** (#4f463d): Secondary text on paper. Never lighter than needed for contrast.
 
 ### Named Rules
+
 **The Two-Rate Rule.** When a fare is shown, the public rate is struck and the members' rate is live, both in the same field of view. Never show one without the other.
 
 **The Reading Gold Rule.** Gold on paper is always deep gold (#6f4b27), never the metallic gold (#c2a25a). Metallic gold is for dark grounds and rules.
@@ -167,6 +172,7 @@ The palette is wine-dark ground, warm paper, ink, and restrained gold. It should
 **Character:** Bodoni gives the book its engraved, operatic voice; Archivo keeps the explanation plain and contemporary; Courier appears only where the fiction needs a typewriter.
 
 ### Hierarchy
+
 - **Display** (400, `clamp(3.25rem, 5.2vw, 4.875rem)`, 0.94): The h1 only. Tight, high-contrast, with italic reserved for "arriving".
 - **Headline** (400, `clamp(2.7rem, 5vw, 4.2rem)`, 0.94): Section titles. Sentence case, balanced wrapping, no letterspacing tricks.
 - **Title** (400, 1.1–1.7rem): Programme titles, tier names, form headings, and guest-book quotes.
@@ -175,6 +181,7 @@ The palette is wine-dark ground, warm paper, ink, and restrained gold. It should
 - **Mono** (400, 0.6875rem, 0.14em): Ticket codes, request numbers, and confirmation metadata only.
 
 ### Named Rules
+
 **The One Italic Rule.** Display italic is a voice, not a style. It is reserved for the word "arriving", the guest-book pull quote, and plate captions. The italic h1 is intentional and should not be "corrected" by a detector.
 
 **The Printed Programme Rule.** Functional text never drops below 11px. If a label feels too large, shorten it rather than shrinking it.
@@ -186,6 +193,7 @@ The page is a centred 1180px measure on a wine-deep ground. The hero is a two-pa
 The sticky header is 74px tall. Hash targets and the skip-link destination carry a 96px scroll margin so focus never lands under the header. Primary content columns are asymmetric: a narrow editorial column against a wider reading column, never a flat 50/50 split except inside the book itself.
 
 ### Named Rules
+
 **The Open Book Rule.** The hero is one object, not a grid of cards. Keep the gutter, the page edges, and the ticket stub intact. Do not split it into detached panels.
 
 **The Margin Rule.** Editorial labels sit in the margin of the reading flow, aligned to rules. They should feel printed onto the page, not attached as badges.
@@ -195,11 +203,13 @@ The sticky header is 74px tall. Hash targets and the skip-link destination carry
 This system is flat by default. Paper is separated by hairlines, tonal shifts, and the book's own edges. Only the hero book and the contact form receive a deep ambient shadow; the mobile menu panel receives a directional edge shadow. There are no soft card shadows, no glass, and no blurred glows.
 
 ### Shadow Vocabulary
+
 - **Book lift** (`0 36px 80px rgba(0,0,0,0.5)`): The hero spread only.
 - **Form lift** (`0 28px 70px rgba(0,0,0,0.35)`): The contact request sheet.
 - **Menu edge** (`-18px 0 50px rgba(0,0,0,0.35)`): The mobile drawer.
 
 ### Named Rules
+
 **The Single Shadow Rule.** If a surface is not the book, the form, or the mobile drawer, it does not get a shadow. Use a border or a paper tone instead.
 
 ## Shapes
@@ -209,17 +219,20 @@ The form language is printed and rectangular: 0px radius everywhere, 1px hairlin
 The ticket stub uses a dashed top or left rule to suggest perforation. The hero ribbon uses a `clip-path` notch. Nothing else is clipped or rounded.
 
 ### Named Rules
+
 **The Square Page Rule.** Corners are square. Do not introduce rounded cards, pill buttons, or soft input fields.
 
 ## Components
 
 ### Buttons
+
 - **Shape:** Square (0px), 44–48px minimum height.
 - **Primary:** Rubric red with paper text; hover fills ink. Used for "Reserve seats", "Request access", and "Back to the programme".
 - **Outline:** Transparent with an ink hairline; hover fills ink with paper text. Used for "Write another" and non-featured tier actions.
 - **Focus:** 2px outline with 3px offset; gold on dark, rubric on paper.
 
 ### Cards / Containers
+
 - **Corner Style:** Square (0px).
 - **Background:** Paper, paper-deep, or wine-deep. No translucency except the mobile overlay.
 - **Shadow Strategy:** Only the book, contact sheet, and mobile drawer.
@@ -227,28 +240,34 @@ The ticket stub uses a dashed top or left rule to suggest perforation. The hero 
 - **Internal Padding:** 16–32px on mobile, 32–54px on desktop.
 
 ### Inputs / Fields
+
 - **Style:** Transparent field on paper with a 1px ink/35 border, square corners, 44px minimum height, 12px horizontal padding.
 - **Focus:** Border shifts to rubric and a 2px rubric outline sits 2px outside.
 - **Error:** Rubric text at 12px with `aria-describedby`; first invalid field receives focus.
 
 ### Navigation
+
 - **Style:** Sticky wine-deep header, 74px tall, gold hairline below. Wordmark is Bodoni with gold "Sphinx".
 - **Default / Hover:** Paper/70 small caps; hover turns gold and underlines at 4px offset.
 - **Mobile:** Paper drawer from the right, focus-trapped, body scroll locked, focus returned to the menu button.
 
 ### Programme Row
+
 A full-width selectable row with date, title, detail, and both rates. Selected state uses rubric text and a 5% rubric tint; hover uses paper-deep. The row is a button with `aria-pressed` and `aria-controls` pointing at the ticket stub.
 
 ### Ticket Stub
+
 Paper-deep block with a dashed perforation, member rate, struck public rate, date, house, note, mono code, and primary reserve action. It is the live summary of the selected programme row.
 
 ### Membership Tier
+
 Paper article in a bordered three-column table at `md`. The recommended tier uses a 5% rubric tint and a rubric outline badge. Prices are display-sized; "Billed annually · illustrative" stays plain and visible.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the h1 as "The art of arriving" with *arriving* in rubric italic.
+
+- **Do** keep the h1 as "The art of arriving" with _arriving_ in rubric italic.
 - **Do** show the public rate struck and the members' rate live together.
 - **Do** use 11px as the floor for functional text and 0.18em tracking for folios.
 - **Do** keep the 74px header and 96px scroll margin so focused targets clear the header.
@@ -256,6 +275,7 @@ Paper article in a bordered three-column table at `md`. The recommended tier use
 - **Do** label every fabricated quote, fare, and property as illustrative.
 
 ### Don't:
+
 - **Don't** replace the engraved plate with stock photography or a remote 3D scene.
 - **Don't** add rounded corners, pills, glassmorphism, or soft card shadows.
 - **Don't** use pure white or pure black; paper and ink carry the contrast.

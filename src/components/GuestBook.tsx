@@ -40,10 +40,7 @@ const GuestBook = () => {
 
           <div className="grid gap-8">
             {notes.map((note) => (
-              <figure
-                key={note.name}
-                className="border-t border-ink/30 pt-5"
-              >
+              <figure key={note.name} className="border-t border-ink/30 pt-5">
                 <blockquote className="font-display text-[1.55rem] leading-[1.2]">
                   &ldquo;{note.quote}&rdquo;
                 </blockquote>
@@ -56,8 +53,8 @@ const GuestBook = () => {
         </div>
 
         <p className="mt-8 max-w-[64ch] text-xs leading-relaxed text-ink-soft">
-          Illustrative testimonial content. No real member, stay, or
-          endorsement is represented.
+          Illustrative testimonial content. No real member, stay, or endorsement
+          is represented.
         </p>
       </div>
     </section>
