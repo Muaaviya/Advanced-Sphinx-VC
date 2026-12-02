@@ -1,127 +1,124 @@
+import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
+const sections = [
+  {
+    number: "I",
+    title: "This is a design demo",
+    body: "Advanced Sphinx is a fictional house. This site is not a booking service, a membership programme, or a shop. No payment is taken, no account is created, and no room, table, or passage is held.",
+  },
+  {
+    number: "II",
+    title: "The programme is invented",
+    body: "Every property, date, fare, member, testimonial, and staff role shown on this site is illustrative. The public and members' rates are not offers, and no availability is promised. The name Advanced Sphinx is used as a fictional product name.",
+  },
+  {
+    number: "III",
+    title: "Requests stay in the browser",
+    body: "The contact form validates in the browser and confirms on the same page. It does not send, store, or forward the details you enter. Refreshing the page clears them. The address shown uses a reserved example domain.",
+  },
+  {
+    number: "IV",
+    title: "Membership is part of the story",
+    body: "The Balcony, the Stalls, and the Box are fictional tiers. Their prices and benefits exist to demonstrate the interface. No billing, renewal, cancellation, or member benefit is real.",
+  },
+  {
+    number: "V",
+    title: "No reliance",
+    body: "Do not rely on this demo for travel, dining, financial, or legal decisions. It is provided as-is for design review. To the extent permitted by law, no warranty is made about its accuracy, availability, or fitness for a particular purpose.",
+  },
+  {
+    number: "VI",
+    title: "Type, icons, and code",
+    body: "The demo uses open-source fonts and icon libraries under their respective licences. The Advanced Sphinx name and the project's own code and design are not transferred by viewing this page.",
+  },
+  {
+    number: "VII",
+    title: "Changes",
+    body: "These notes may change as the demo evolves. The edition date below is the only version marker; there is no account to notify.",
+  },
+  {
+    number: "VIII",
+    title: "Correspondence",
+    body: "Questions about the demo can be addressed to concierge@advancedsphinx.example. In the fiction, the concierge reads on weekdays. In practice, no one is monitoring that address.",
+  },
+];
+
 const Terms = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-wine-deep">
       <Navigation />
 
-      <main className="pt-32 pb-24 px-4 gradient-bg">
-        <div className="container mx-auto max-w-4xl">
-          <div className="animate-fade-in-up">
-            <h1 className="text-5xl md:text-6xl font-light tracking-tight mb-4">
-              Terms of <span className="font-semibold">Service</span>
-            </h1>
-            <p className="text-subtle mb-12">
-              Last updated: {new Date().toLocaleDateString()}
-            </p>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="px-4 py-10 focus:outline-none sm:px-6 lg:py-16"
+      >
+        <div className="mx-auto max-w-[940px] bg-paper text-ink shadow-[0_28px_70px_rgba(0,0,0,0.35)]">
+          <div className="p-6 sm:p-10 lg:p-14">
+            <div className="border-b border-ink/30 pb-8">
+              <h1 className="max-w-[13ch] font-display text-[clamp(2.6rem,5vw,4.3rem)] leading-[0.94] tracking-[-0.03em]">
+                The small print, set plainly
+              </h1>
+              <p className="mt-4 text-[0.6875rem] uppercase tracking-[0.14em] text-ink-soft">
+                Edition MMXXVI · December · illustrative
+              </p>
+            </div>
 
-            <div className="glass-card p-8 md:p-12 rounded-3xl space-y-8">
-              <section>
-                <h2 className="text-2xl font-light mb-4">
-                  1. Acceptance of Terms
-                </h2>
-                <p className="text-subtle font-light leading-relaxed">
-                  By accessing and using Advanced Sphinx's services, you accept
-                  and agree to be bound by the terms and provision of this
-                  agreement. If you do not agree to these terms, please do not
-                  use our services.
+            <div className="mt-9 grid gap-9 lg:grid-cols-[150px_1fr] lg:gap-12">
+              <aside className="lg:sticky lg:top-24 lg:self-start">
+                <p className="folio text-gold-deep">Read this first</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                  This page is part of a fictional demo, not a contract. It
+                  exists to replace a generic legal page with one that tells the
+                  truth about the site.
                 </p>
-              </section>
+                <p className="mt-5 text-xs leading-relaxed text-ink-soft">
+                  For the short version, see the{" "}
+                  <Link
+                    to="/#questions"
+                    className="text-rubric underline decoration-rubric/40 underline-offset-4 hover:text-ink"
+                  >
+                    questions
+                  </Link>
+                  .
+                </p>
+              </aside>
 
-              <section>
-                <h2 className="text-2xl font-light mb-4">
-                  2. Description of Service
-                </h2>
-                <p className="text-subtle font-light leading-relaxed">
-                  Advanced Sphinx provides an AI-powered platform for
-                  discovering personalized discounts, coupons, and deals. Our
-                  service uses artificial intelligence to curate recommendations
-                  based on your preferences and behavior.
-                </p>
-              </section>
+              <div>
+                {sections.map((section) => (
+                  <section
+                    key={section.number}
+                    className="grid grid-cols-[2.2rem_1fr] gap-3 border-t border-ink/20 py-5 first:border-t-0 first:pt-0 sm:grid-cols-[2.8rem_1fr] sm:gap-5"
+                  >
+                    <span className="font-display text-xl italic text-gold-deep">
+                      {section.number}
+                    </span>
+                    <div>
+                      <h2 className="font-display text-[1.45rem] leading-tight">
+                        {section.title}
+                      </h2>
+                      <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-ink-soft">
+                        {section.body}
+                      </p>
+                    </div>
+                  </section>
+                ))}
 
-              <section>
-                <h2 className="text-2xl font-light mb-4">3. User Accounts</h2>
-                <p className="text-subtle font-light leading-relaxed mb-4">
-                  To access certain features of our service, you may be required
-                  to create an account. You agree to:
-                </p>
-                <ul className="list-disc list-inside space-y-2 text-subtle font-light">
-                  <li>Provide accurate and complete information</li>
-                  <li>Maintain the security of your account credentials</li>
-                  <li>Notify us immediately of any unauthorized access</li>
-                  <li>Be responsible for all activities under your account</li>
-                </ul>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-light mb-4">
-                  4. Privacy and Data Usage
-                </h2>
-                <p className="text-subtle font-light leading-relaxed">
-                  We collect and use your data as described in our Privacy
-                  Policy. By using our services, you consent to our data
-                  practices. We use bank-level encryption and never sell your
-                  personal information to third parties.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-light mb-4">
-                  5. Subscription and Payments
-                </h2>
-                <p className="text-subtle font-light leading-relaxed">
-                  Paid subscriptions are billed in advance on a recurring basis.
-                  You may cancel your subscription at any time, and cancellation
-                  will take effect at the end of the current billing period. No
-                  refunds are provided for partial periods.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-light mb-4">
-                  6. Intellectual Property
-                </h2>
-                <p className="text-subtle font-light leading-relaxed">
-                  All content, features, and functionality of Advanced Sphinx
-                  are owned by us and are protected by international copyright,
-                  trademark, and other intellectual property laws.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-light mb-4">
-                  7. Limitation of Liability
-                </h2>
-                <p className="text-subtle font-light leading-relaxed">
-                  Advanced Sphinx shall not be liable for any indirect,
-                  incidental, special, consequential, or punitive damages
-                  resulting from your use of or inability to use the service.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-light mb-4">
-                  8. Modifications to Terms
-                </h2>
-                <p className="text-subtle font-light leading-relaxed">
-                  We reserve the right to modify these terms at any time. We
-                  will notify users of any material changes via email or through
-                  the service. Continued use after changes constitutes
-                  acceptance of the modified terms.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-2xl font-light mb-4">
-                  9. Contact Information
-                </h2>
-                <p className="text-subtle font-light leading-relaxed">
-                  For questions about these Terms of Service, please contact us
-                  at legal@advancedsphinx.com.
-                </p>
-              </section>
+                <div className="mt-8 flex flex-col gap-4 border-t border-ink/30 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-[46ch] text-xs leading-relaxed text-ink-soft">
+                    No real booking, payment, membership, or endorsement is
+                    represented anywhere on this site.
+                  </p>
+                  <Link
+                    to="/"
+                    className="inline-flex min-h-11 items-center justify-center border border-ink/35 px-5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                  >
+                    Back to the cover
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

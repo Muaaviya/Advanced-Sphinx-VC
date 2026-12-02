@@ -1,108 +1,164 @@
-import { useEffect, useRef } from "react";
-import { Button } from "@/components/ui/button";
-import mockupImage from "@/assets/mockup.png";
-import Spline from "@splinetool/react-spline";
+import { useId, useState } from "react";
+import { Link } from "react-router-dom";
+import SeasonPlate from "@/components/SeasonPlate";
+import {
+  formatFare,
+  featuredEntry,
+  seasonEntries,
+  type SeasonEntry,
+} from "@/lib/program";
 
 const Hero = () => {
-  const sectionRef = useRef<HTMLElement>(null);
+  const [selectedId, setSelectedId] = useState(featuredEntry.id);
+  const selected =
+    seasonEntries.find((entry) => entry.id === selectedId) ?? featuredEntry;
+  const saving = Math.round((1 - selected.member / selected.retail) * 100);
+  const stubId = useId();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("animate-fade-in-up");
-          }
-        });
-      },
-      { threshold: 0.1 },
-    );
-
-    const elements = sectionRef.current?.querySelectorAll(".fade-element");
-    elements?.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
+  const selectEntry = (entry: SeasonEntry) => {
+    setSelectedId(entry.id);
+  };
 
   return (
-    <section
-      ref={sectionRef}
-      className="min-h-screen flex items-center justify-center pt-24 pb-0 px-4 relative overflow-hidden"
-    >
-      {/* Spline 3D Background */}
-      <div className="absolute inset-0 z-0">
-        <Spline scene="https://prod.spline.design/KwEBDnp-hSKfn0Fu/scene.splinecode" />
-      </div>
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,rgba(194,162,90,0.10),transparent_58%)] px-4 pb-14 pt-8 sm:px-6 sm:pt-10 lg:pb-20">
+      <div className="mx-auto max-w-[1180px]">
+        <div className="book-enter relative">
+          <div className="relative grid overflow-hidden bg-paper text-ink shadow-[0_36px_80px_rgba(0,0,0,0.5)] lg:min-h-[690px] lg:grid-cols-2">
+            <div
+              className="pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-9 -translate-x-1/2 bg-linear-to-r from-ink/15 via-transparent to-ink/10 lg:block"
+              aria-hidden="true"
+            />
 
-      {/* Gradient Overlay for smooth transition */}
-      <div className="absolute bottom-0 left-0 right-0 h-48 bg-linear-to-b from-transparent via-background/50 to-background z-[5]" />
+            <div
+              className="ribbon-enter absolute left-1/2 top-0 z-20 hidden h-[74px] w-[26px] -translate-x-1/2 bg-rubric lg:block"
+              style={{
+                clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%)",
+              }}
+              aria-hidden="true"
+            />
 
-      <div className="container mx-auto max-w-7xl relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column - Text Content */}
-          <div className="fade-element space-y-6">
-            <div className="flex items-center gap-3 text-sm mb-6">
-              <span className="text-primary font-medium">We're hiring</span>
-              <a
-                href="#team"
-                className="text-subtle hover:text-foreground transition-colors flex items-center gap-1"
-              >
-                See open positions
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
-              </a>
+            <div className="relative z-[1] flex flex-col px-6 py-8 sm:px-10 sm:py-10 lg:px-[54px] lg:py-[44px]">
+              <h1 className="mb-4 text-[clamp(3.25rem,5.2vw,4.875rem)] font-normal leading-[0.94] tracking-[-0.035em] text-ink">
+                The art of <em className="text-rubric">arriving</em>
+              </h1>
+
+              <p className="mb-6 max-w-[39ch] font-sans text-sm leading-relaxed text-ink-soft">
+                A season of rare rooms, private tables, and passages worth the
+                journey. Members see the rate before the world does.
+              </p>
+
+              <figure className="border border-ink bg-paper-deep p-[9px]">
+                <SeasonPlate className="h-[196px] w-full sm:h-[244px]" />
+                <figcaption className="folio flex flex-wrap items-center justify-between gap-2 pt-2 text-gold-deep">
+                  <span>Plate I — Costa Aurelia, morning</span>
+                  <span className="ml-auto">Illustrative</span>
+                </figcaption>
+              </figure>
+
+              <div className="folio mt-6 flex items-center justify-between border-t border-ink/20 pt-3 text-gold-deep lg:mt-auto">
+                <span>Season book</span>
+                <span>MMXXVI</span>
+              </div>
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-light tracking-tighter leading-tight">
-              Discover Luxury
-              <br />
-              <span className="font-semibold bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">
-                Savings Together
-              </span>
-            </h1>
+            <div className="relative z-[1] flex flex-col border-t border-ink/20 px-6 py-8 sm:px-10 sm:py-10 lg:border-l lg:border-t-0 lg:px-[48px] lg:py-[44px]">
+              <p className="folio mb-4 text-gold-deep">
+                Program · Selected entries
+              </p>
 
-            <p className="text-lg md:text-xl text-subtle max-w-xl font-light">
-              Neura helps you gently organize thoughts, turning scattered ideas
-              into clarity. Plan for better days with AI-powered insights
-              designed for couples.
-            </p>
+              <ul className="border-b border-ink/30">
+                {seasonEntries.slice(0, 5).map((entry) => {
+                  const isSelected = entry.id === selected.id;
+                  return (
+                    <li key={entry.id} className="border-t border-ink/30">
+                      <button
+                        type="button"
+                        onClick={() => selectEntry(entry)}
+                        aria-pressed={isSelected}
+                        aria-controls={stubId}
+                        className={`grid w-full grid-cols-[2.7rem_minmax(0,1fr)_4.75rem] items-baseline gap-3 px-1 py-3 text-left transition-colors ${
+                          isSelected
+                            ? "bg-rubric/5"
+                            : "hover:bg-paper-deep/70"
+                        }`}
+                      >
+                        <span className="font-sans text-[0.6875rem] uppercase tracking-[0.08em] text-rubric">
+                          {entry.date}
+                        </span>
+                        <span className="min-w-0">
+                          <span
+                            className={`block font-display text-[1.05rem] leading-[1.1] ${
+                              isSelected ? "text-rubric" : "text-ink"
+                            }`}
+                          >
+                            {entry.title}
+                          </span>
+                          <span className="mt-1 block font-sans text-[0.6875rem] leading-snug tracking-[0.04em] text-ink-soft">
+                            {entry.detail}
+                          </span>
+                        </span>
+                        <span className="tabular-figures text-right font-sans text-[0.6875rem] text-ink">
+                          <s className="block text-[0.6875rem] text-ink-soft">
+                            <span className="sr-only">Public rate </span>
+                            {formatFare(entry.retail)}
+                          </s>
+                          <span className="sr-only">Members&rsquo; rate </span>
+                          {formatFare(entry.member)}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
 
-            <div className="flex flex-wrap gap-4 pt-4">
-              <Button variant="neumorphic" size="lg">
-                Get started
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="bg-transparent hover:bg-foreground/5"
+              <p className="folio mt-4 text-ink-soft">
+                Five entries shown · the full season follows
+              </p>
+
+              <div
+                id={stubId}
+                aria-live="polite"
+                className="relative mt-5 grid gap-3 border border-ink/20 bg-paper-deep px-4 py-3 sm:grid-cols-[1fr_190px] lg:mt-auto"
               >
-                Learn more →
-              </Button>
+                <div className="min-w-0">
+                  <p className="folio text-gold-deep">Members&rsquo; rate</p>
+                  <p className="mt-1 flex flex-wrap items-baseline gap-x-2 font-sans text-[1.9rem] leading-none tracking-[0.01em] text-ink">
+                    <span className="tabular-figures">
+                      {formatFare(selected.member)}
+                    </span>
+                    <s className="tabular-figures text-[0.95rem] font-normal text-ink-soft">
+                      <span className="sr-only">Public rate </span>
+                      {formatFare(selected.retail)}
+                    </s>
+                  </p>
+                  <p className="mt-2 text-[0.6875rem] uppercase tracking-[0.1em] text-rubric">
+                    {selected.date} · {selected.house}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                    {selected.note}
+                  </p>
+                </div>
+
+                <div className="flex flex-col justify-between gap-3 border-t border-dashed border-ink/40 pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
+                  <p className="font-mono text-[0.6875rem] tracking-[0.1em] text-gold-deep">
+                    {selected.code}
+                  </p>
+                  <Link
+                    to={`/contact?experience=${selected.id}`}
+                    className="flex min-h-12 items-center justify-center bg-rubric px-4 text-center text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-ink"
+                  >
+                    Reserve seats
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* Right Column - Mockup Image */}
-          <div className="fade-element">
-            <div className="relative max-w-lg mx-auto ">
-              <div className="absolute inset-0 bg-linear-to-br from-primary/30 to-accent/30 blur-3xl rounded-full" />
-              <img
-                src={mockupImage}
-                alt="Advanced Sphinx App Interface"
-                className="relative z-10 w-full drop-shadow-2xl"
-              />
-            </div>
-          </div>
+        <div className="folio mt-4 flex flex-col gap-2 text-paper/70 sm:flex-row sm:items-center sm:justify-between">
+          <span>Illustrative saving: {saving}%</span>
+          <span>Illustrative season · demo fares</span>
+          <span>Programme MMXXVI</span>
         </div>
       </div>
     </section>
