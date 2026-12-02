@@ -192,6 +192,8 @@ The page is a centred 1180px measure on a wine-deep ground. The hero is a two-pa
 
 The sticky header is 74px tall. Hash targets and the skip-link destination carry a 96px scroll margin so focus never lands under the header. Primary content columns are asymmetric: a narrow editorial column against a wider reading column, never a flat 50/50 split except inside the book itself.
 
+The utility pages are separate printed artifacts in the same book: Contact is a two-page correspondence spread with a letter-line reply slip; Terms is a tipped-in legal leaf with a contents index and clause numbers; NotFound is a withdrawn programme entry with a 404 folio and stamp. They share the masthead, footer, paper/wine ground, folio labels, and hairline rules rather than generic card chrome.
+
 ### Named Rules
 
 **The Open Book Rule.** The hero is one object, not a grid of cards. Keep the gutter, the page edges, and the ticket stub intact. Do not split it into detached panels.
@@ -242,6 +244,7 @@ The ticket stub uses a dashed top or left rule to suggest perforation. The hero 
 ### Inputs / Fields
 
 - **Style:** Transparent field on paper with a 1px ink/35 border, square corners, 44px minimum height, 12px horizontal padding.
+- **Letter-line variant:** The Contact reply slip removes the side and top borders and horizontal padding, leaving a single 1px ink/35 baseline; labels sit in the margin. The message field shares the baseline treatment.
 - **Focus:** Border shifts to rubric and a 2px rubric outline sits 2px outside.
 - **Error:** Rubric text at 12px with `aria-describedby`; first invalid field receives focus.
 

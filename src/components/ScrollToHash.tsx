@@ -2,6 +2,22 @@ import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { getLenis } from "@/lib/lenis";
 
+const getScrollTarget = (element: HTMLElement) => {
+  let top = 0;
+  let node: HTMLElement | null = element;
+
+  while (node) {
+    top += node.offsetTop;
+    node = node.offsetParent instanceof HTMLElement ? node.offsetParent : null;
+  }
+
+  const scrollMargin = Number.parseFloat(
+    window.getComputedStyle(element).scrollMarginTop,
+  );
+
+  return Math.max(0, top - (Number.isFinite(scrollMargin) ? scrollMargin : 0));
+};
+
 const ScrollToHash = () => {
   const { pathname, hash } = useLocation();
   const previousPath = useRef<string | null>(null);
@@ -19,7 +35,7 @@ const ScrollToHash = () => {
 
         const lenis = getLenis();
         if (lenis) {
-          lenis.scrollTo(target, { duration: 1.05 });
+          lenis.scrollTo(getScrollTarget(target), { duration: 1.05 });
         } else {
           target.scrollIntoView({ block: "start" });
         }

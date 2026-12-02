@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -22,6 +22,9 @@ const tierNames: Record<string, string> = {
   box: "the Box",
 };
 
+const fieldClass =
+  "min-h-11 w-full border-x-0 border-t-0 border-b border-ink/35 bg-transparent px-0 py-2 text-sm text-ink transition-colors placeholder:text-ink-soft/85 focus:border-rubric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rubric";
+
 const validate = (values: FormValues): FormErrors => {
   const errors: FormErrors = {};
 
@@ -43,6 +46,29 @@ const validate = (values: FormValues): FormErrors => {
 
   return errors;
 };
+
+type FieldFrameProps = {
+  id: FieldName;
+  label: string;
+  error?: string;
+  children: ReactNode;
+};
+
+const FieldFrame = ({ id, label, error, children }: FieldFrameProps) => (
+  <div className="grid gap-2 border-b border-ink/20 py-4 sm:grid-cols-[5.5rem_1fr] sm:gap-4">
+    <label htmlFor={id} className="folio pt-1.5 text-gold-deep">
+      {label}
+    </label>
+    <div>
+      {children}
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-rubric">
+          {error}
+        </p>
+      )}
+    </div>
+  </div>
+);
 
 const Contact = () => {
   const [searchParams] = useSearchParams();
@@ -136,64 +162,81 @@ const Contact = () => {
         tabIndex={-1}
         className="px-4 py-10 focus:outline-none sm:px-6 lg:py-16"
       >
-        <div className="mx-auto grid max-w-[1180px] items-start gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
-          <aside className="text-paper lg:sticky lg:top-24">
-            <h1
-              data-motion-text="words"
-              className="max-w-[9ch] font-display text-[clamp(3rem,5.8vw,5.1rem)] leading-[0.9] tracking-[-0.035em]"
-            >
-              Write to the house
-            </h1>
-            <p
-              data-reveal="fade-up"
-              className="mt-5 max-w-[38ch] text-sm leading-relaxed text-paper/75"
-            >
-              A request is not a booking. Tell the concierge what you have in
-              mind, and the house will answer with what is still open.
-            </p>
+        <div className="mx-auto max-w-[1180px]">
+          <div className="mb-5 flex flex-col gap-2 text-paper/70 sm:flex-row sm:items-end sm:justify-between">
+            <p className="folio">Correspondence · MMXXVI</p>
+            <p className="folio">The desk is open on weekdays</p>
+          </div>
 
-            <dl data-reveal-group className="mt-8 border-t border-gold/35">
-              <div data-reveal-item className="border-b border-gold/20 py-4">
-                <dt className="folio text-gold">By letter</dt>
-                <dd className="mt-1">
-                  <a
-                    href="mailto:concierge@advancedsphinx.example"
-                    className="text-sm text-paper underline decoration-gold/50 underline-offset-4 hover:text-gold"
-                  >
-                    concierge@advancedsphinx.example
-                  </a>
-                </dd>
+          <div className="grid bg-paper text-ink shadow-[0_28px_70px_rgba(0,0,0,0.35)] lg:grid-cols-[0.78fr_1.22fr]">
+            <aside className="flex flex-col bg-paper-deep p-6 text-ink sm:p-9 lg:p-12">
+              <div className="max-w-[34ch]">
+                <h1
+                  data-motion-text="words"
+                  className="max-w-[9ch] font-display text-[clamp(3rem,5.8vw,5.1rem)] leading-[0.9] tracking-[-0.035em]"
+                >
+                  Write to the house
+                </h1>
+                <p
+                  data-reveal="fade-up"
+                  className="mt-5 max-w-[38ch] text-sm leading-relaxed text-ink-soft"
+                >
+                  A request is not a booking. Tell the concierge what you have
+                  in mind, and the house will answer with what is still open.
+                </p>
               </div>
-              <div data-reveal-item className="border-b border-gold/20 py-4">
-                <dt className="folio text-gold">Reading days</dt>
-                <dd className="mt-1 text-sm text-paper/70">
-                  Monday to Friday, in the fiction.
-                </dd>
-              </div>
-              <div data-reveal-item className="border-b border-gold/20 py-4">
-                <dt className="folio text-gold">Reply</dt>
-                <dd className="mt-1 text-pretty text-sm text-paper/70">
-                  Immediately, on this page. No message leaves the browser.
-                </dd>
-              </div>
-            </dl>
 
-            <p
-              data-reveal="fade-up"
-              data-reveal-delay="0.06"
-              className="mt-5 max-w-[36ch] text-xs leading-relaxed text-paper/65"
-            >
-              Advanced Sphinx is a fictional demo. The address is illustrative
-              and uses a reserved domain. No payment, account, or booking is
-              created.
-            </p>
-          </aside>
+              <dl data-reveal-group className="mt-8 border-t border-ink/30">
+                <div data-reveal-item className="border-b border-ink/20 py-4">
+                  <dt className="folio text-gold-deep">By letter</dt>
+                  <dd className="mt-1">
+                    <a
+                      href="mailto:concierge@advancedsphinx.example"
+                      className="text-sm text-ink underline decoration-rubric/40 underline-offset-4 hover:text-rubric"
+                    >
+                      concierge@advancedsphinx.example
+                    </a>
+                  </dd>
+                </div>
+                <div data-reveal-item className="border-b border-ink/20 py-4">
+                  <dt className="folio text-gold-deep">Reading days</dt>
+                  <dd className="mt-1 text-sm text-ink-soft">
+                    Monday to Friday, in the fiction.
+                  </dd>
+                </div>
+                <div data-reveal-item className="border-b border-ink/20 py-4">
+                  <dt className="folio text-gold-deep">Reply</dt>
+                  <dd className="mt-1 text-pretty text-sm text-ink-soft">
+                    Immediately, on this page. No message leaves the browser.
+                  </dd>
+                </div>
+              </dl>
 
-          <div
-            data-reveal="fade-up"
-            className="bg-paper text-ink shadow-[0_28px_70px_rgba(0,0,0,0.35)]"
-          >
-            <div className="p-6 sm:p-9">
+              <div className="mt-auto pt-10">
+                <div className="border border-ink/30 p-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="font-display text-[2.2rem] leading-none">
+                        AS
+                      </p>
+                      <p className="folio mt-2 text-gold-deep">
+                        Concierge desk
+                      </p>
+                    </div>
+                    <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-gold-deep">
+                      MMXXVI
+                    </p>
+                  </div>
+                  <p className="mt-5 border-t border-dashed border-ink/30 pt-3 text-xs leading-relaxed text-ink-soft">
+                    Advanced Sphinx is a fictional demo. The address is
+                    illustrative and uses a reserved domain. No payment,
+                    account, or booking is created.
+                  </p>
+                </div>
+              </div>
+            </aside>
+
+            <div className="border-t border-dashed border-ink/30 p-6 sm:p-9 lg:border-l lg:border-t-0 lg:p-12">
               {submitted ? (
                 <div
                   ref={successPanelRef}
@@ -226,6 +269,15 @@ const Contact = () => {
                     </p>
                   </div>
 
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <span className="-rotate-2 border-2 border-rubric px-3 py-1 font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-rubric">
+                      Entered in the book
+                    </span>
+                    <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-gold-deep">
+                      NO. 001
+                    </p>
+                  </div>
+
                   <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                     <button
                       type="button"
@@ -254,15 +306,13 @@ const Contact = () => {
                       NO. 001 · ILLUSTRATIVE
                     </p>
                   </div>
+                  <p className="mt-4 max-w-[55ch] text-xs leading-relaxed text-ink-soft">
+                    Write in the margin. The concierge reads by the book, not by
+                    the clock.
+                  </p>
 
-                  <div className="mt-6 grid gap-5">
-                    <div>
-                      <label
-                        htmlFor="name"
-                        className="block text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-ink"
-                      >
-                        Name
-                      </label>
+                  <div className="mt-2">
+                    <FieldFrame id="name" label="Name" error={errors.name}>
                       <input
                         id="name"
                         name="name"
@@ -278,26 +328,12 @@ const Contact = () => {
                         aria-describedby={
                           errors.name ? "name-error" : undefined
                         }
-                        className="mt-2 min-h-11 w-full border border-ink/35 bg-transparent px-3 text-sm text-ink transition-colors placeholder:text-ink-soft/85 focus:border-rubric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rubric"
+                        className={fieldClass}
                         placeholder="A name the desk can use"
                       />
-                      {errors.name && (
-                        <p
-                          id="name-error"
-                          className="mt-1.5 text-xs text-rubric"
-                        >
-                          {errors.name}
-                        </p>
-                      )}
-                    </div>
+                    </FieldFrame>
 
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="block text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-ink"
-                      >
-                        Email
-                      </label>
+                    <FieldFrame id="email" label="Email" error={errors.email}>
                       <input
                         id="email"
                         name="email"
@@ -313,26 +349,16 @@ const Contact = () => {
                         aria-describedby={
                           errors.email ? "email-error" : undefined
                         }
-                        className="mt-2 min-h-11 w-full border border-ink/35 bg-transparent px-3 text-sm text-ink transition-colors placeholder:text-ink-soft/85 focus:border-rubric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rubric"
+                        className={fieldClass}
                         placeholder="you@example.com"
                       />
-                      {errors.email && (
-                        <p
-                          id="email-error"
-                          className="mt-1.5 text-xs text-rubric"
-                        >
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
+                    </FieldFrame>
 
-                    <div>
-                      <label
-                        htmlFor="subject"
-                        className="block text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-ink"
-                      >
-                        Subject
-                      </label>
+                    <FieldFrame
+                      id="subject"
+                      label="Subject"
+                      error={errors.subject}
+                    >
                       <input
                         id="subject"
                         name="subject"
@@ -347,26 +373,16 @@ const Contact = () => {
                         aria-describedby={
                           errors.subject ? "subject-error" : undefined
                         }
-                        className="mt-2 min-h-11 w-full border border-ink/35 bg-transparent px-3 text-sm text-ink transition-colors placeholder:text-ink-soft/85 focus:border-rubric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rubric"
+                        className={fieldClass}
                         placeholder="Seat request, membership, or a question"
                       />
-                      {errors.subject && (
-                        <p
-                          id="subject-error"
-                          className="mt-1.5 text-xs text-rubric"
-                        >
-                          {errors.subject}
-                        </p>
-                      )}
-                    </div>
+                    </FieldFrame>
 
-                    <div>
-                      <label
-                        htmlFor="message"
-                        className="block text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-ink"
-                      >
-                        Message
-                      </label>
+                    <FieldFrame
+                      id="message"
+                      label="Message"
+                      error={errors.message}
+                    >
                       <textarea
                         id="message"
                         name="message"
@@ -381,18 +397,10 @@ const Contact = () => {
                         aria-describedby={
                           errors.message ? "message-error" : undefined
                         }
-                        className="mt-2 w-full resize-y border border-ink/35 bg-transparent px-3 py-3 text-sm leading-relaxed text-ink transition-colors placeholder:text-ink-soft/85 focus:border-rubric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rubric"
+                        className={`${fieldClass} min-h-[9rem] resize-y leading-relaxed`}
                         placeholder="The room, table, or passage you have in mind."
                       />
-                      {errors.message && (
-                        <p
-                          id="message-error"
-                          className="mt-1.5 text-xs text-rubric"
-                        >
-                          {errors.message}
-                        </p>
-                      )}
-                    </div>
+                    </FieldFrame>
                   </div>
 
                   <div className="mt-6 flex flex-col gap-4 border-t border-ink/20 pt-5 sm:flex-row sm:items-center sm:justify-between">
@@ -410,6 +418,18 @@ const Contact = () => {
                 </form>
               )}
             </div>
+          </div>
+
+          <div className="mt-4 flex flex-col gap-2 text-paper/60 sm:flex-row sm:items-center sm:justify-between">
+            <p className="folio">
+              No payment · no account · no message leaves the browser
+            </p>
+            <Link
+              to="/terms"
+              className="text-[0.6875rem] uppercase tracking-[0.16em] text-paper/70 underline decoration-gold/40 underline-offset-4 hover:text-gold"
+            >
+              Terms of the season
+            </Link>
           </div>
         </div>
       </main>
