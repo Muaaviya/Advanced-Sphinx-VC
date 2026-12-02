@@ -55,11 +55,15 @@ const Membership = () => {
         <div className="grid gap-6 border-b border-ink/25 pb-8 md:grid-cols-[1fr_1.1fr] md:items-end">
           <h2
             id="membership-title"
+            data-motion-text="words"
             className="max-w-[10ch] font-display text-[clamp(2.7rem,5vw,4.2rem)] leading-[0.94] tracking-[-0.03em]"
           >
             Choose your seat
           </h2>
-          <p className="max-w-[60ch] text-sm leading-relaxed text-ink-soft md:justify-self-end">
+          <p
+            data-reveal="fade-up"
+            className="max-w-[60ch] text-sm leading-relaxed text-ink-soft md:justify-self-end"
+          >
             Membership is a standing arrangement, not a checkout. Each tier
             carries a different number of requests and a different proximity to
             the house. Prices, benefits, and availability are illustrative.
@@ -71,6 +75,7 @@ const Membership = () => {
             {tiers.map((tier) => (
               <article
                 key={tier.id}
+                data-batch-reveal
                 className={`flex flex-col p-6 sm:p-8 ${
                   tier.featured ? "bg-rubric/5" : ""
                 }`}
@@ -113,6 +118,7 @@ const Membership = () => {
 
                 <Link
                   to={`/contact?tier=${tier.id}`}
+                  data-magnetic="0.08"
                   className={`mt-7 flex min-h-11 items-center justify-center border px-4 text-center text-[0.6875rem] font-medium uppercase tracking-[0.16em] transition-colors ${
                     tier.featured
                       ? "border-rubric bg-rubric text-paper hover:bg-ink"
@@ -126,7 +132,10 @@ const Membership = () => {
           </div>
         </div>
 
-        <p className="mt-4 max-w-[70ch] text-xs leading-relaxed text-ink-soft">
+        <p
+          data-reveal="fade-up"
+          className="mt-4 max-w-[70ch] text-xs leading-relaxed text-ink-soft"
+        >
           No account exists, no payment is taken, and no membership is created.
           The form on the next page confirms in-page only.
         </p>

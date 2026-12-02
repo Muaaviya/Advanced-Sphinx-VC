@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { List, X } from "@phosphor-icons/react";
 import { Link, useLocation } from "react-router-dom";
+import { getLenis } from "@/lib/lenis";
 
 const navLinks = [
   { label: "Program", to: "/#program" },
@@ -24,7 +25,9 @@ const Navigation = () => {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
+    const lenis = getLenis();
     document.body.style.overflow = "hidden";
+    lenis?.stop();
 
     const focusTimer = window.setTimeout(() => {
       closeButtonRef.current?.focus();
@@ -61,6 +64,7 @@ const Navigation = () => {
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      getLenis()?.start();
       window.clearTimeout(focusTimer);
       document.removeEventListener("keydown", handleKeyDown);
     };
@@ -114,6 +118,7 @@ const Navigation = () => {
           </nav>
           <Link
             to="/contact"
+            data-magnetic="0.08"
             className="flex min-h-11 items-center border border-gold/70 px-4 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-gold transition-colors hover:bg-gold hover:text-wine-deep"
           >
             Request access
@@ -137,7 +142,7 @@ const Navigation = () => {
         <div className="fixed inset-0 z-[60] md:hidden">
           <button
             type="button"
-            className="absolute inset-0 h-full w-full cursor-default bg-wine-deep/80"
+            className="menu-overlay-enter absolute inset-0 h-full w-full cursor-default bg-wine-deep/80"
             onClick={dismissMenu}
             aria-label="Close menu"
             tabIndex={-1}
@@ -148,7 +153,7 @@ const Navigation = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col bg-paper px-6 py-6 text-ink shadow-[-18px_0_50px_rgba(0,0,0,0.35)]"
+            className="menu-panel-enter absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col bg-paper px-6 py-6 text-ink shadow-[-18px_0_50px_rgba(0,0,0,0.35)]"
           >
             <div className="flex items-center justify-between border-b border-ink/25 pb-4">
               <span className="folio text-gold-deep">Menu</span>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { getLenis } from "@/lib/lenis";
 import { formatFare, seasonEntries } from "@/lib/program";
 
 type FieldName = "name" | "email" | "subject" | "message";
@@ -83,7 +84,14 @@ const Contact = () => {
     if (!submitted) return;
 
     successRef.current?.focus({ preventScroll: true });
-    successPanelRef.current?.scrollIntoView({ block: "start" });
+    const lenis = getLenis();
+    if (successPanelRef.current) {
+      if (lenis) {
+        lenis.scrollTo(successPanelRef.current, { duration: 0.9 });
+      } else {
+        successPanelRef.current.scrollIntoView({ block: "start" });
+      }
+    }
   }, [submitted]);
 
   const updateField = (field: FieldName, value: string) => {
@@ -130,16 +138,22 @@ const Contact = () => {
       >
         <div className="mx-auto grid max-w-[1180px] items-start gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
           <aside className="text-paper lg:sticky lg:top-24">
-            <h1 className="max-w-[9ch] font-display text-[clamp(3rem,5.8vw,5.1rem)] leading-[0.9] tracking-[-0.035em]">
+            <h1
+              data-motion-text="words"
+              className="max-w-[9ch] font-display text-[clamp(3rem,5.8vw,5.1rem)] leading-[0.9] tracking-[-0.035em]"
+            >
               Write to the house
             </h1>
-            <p className="mt-5 max-w-[38ch] text-sm leading-relaxed text-paper/75">
+            <p
+              data-reveal="fade-up"
+              className="mt-5 max-w-[38ch] text-sm leading-relaxed text-paper/75"
+            >
               A request is not a booking. Tell the concierge what you have in
               mind, and the house will answer with what is still open.
             </p>
 
-            <dl className="mt-8 border-t border-gold/35">
-              <div className="border-b border-gold/20 py-4">
+            <dl data-reveal-group className="mt-8 border-t border-gold/35">
+              <div data-reveal-item className="border-b border-gold/20 py-4">
                 <dt className="folio text-gold">By letter</dt>
                 <dd className="mt-1">
                   <a
@@ -150,13 +164,13 @@ const Contact = () => {
                   </a>
                 </dd>
               </div>
-              <div className="border-b border-gold/20 py-4">
+              <div data-reveal-item className="border-b border-gold/20 py-4">
                 <dt className="folio text-gold">Reading days</dt>
                 <dd className="mt-1 text-sm text-paper/70">
                   Monday to Friday, in the fiction.
                 </dd>
               </div>
-              <div className="border-b border-gold/20 py-4">
+              <div data-reveal-item className="border-b border-gold/20 py-4">
                 <dt className="folio text-gold">Reply</dt>
                 <dd className="mt-1 text-pretty text-sm text-paper/70">
                   Immediately, on this page. No message leaves the browser.
@@ -164,21 +178,28 @@ const Contact = () => {
               </div>
             </dl>
 
-            <p className="mt-5 max-w-[36ch] text-xs leading-relaxed text-paper/65">
+            <p
+              data-reveal="fade-up"
+              data-reveal-delay="0.06"
+              className="mt-5 max-w-[36ch] text-xs leading-relaxed text-paper/65"
+            >
               Advanced Sphinx is a fictional demo. The address is illustrative
               and uses a reserved domain. No payment, account, or booking is
               created.
             </p>
           </aside>
 
-          <div className="bg-paper text-ink shadow-[0_28px_70px_rgba(0,0,0,0.35)]">
+          <div
+            data-reveal="fade-up"
+            className="bg-paper text-ink shadow-[0_28px_70px_rgba(0,0,0,0.35)]"
+          >
             <div className="p-6 sm:p-9">
               {submitted ? (
                 <div
                   ref={successPanelRef}
                   role="status"
                   aria-live="polite"
-                  className="scroll-mt-24"
+                  className="success-panel-enter scroll-mt-24"
                 >
                   <p className="folio text-gold-deep">
                     Received · for the desk
@@ -209,12 +230,14 @@ const Contact = () => {
                     <button
                       type="button"
                       onClick={handleReset}
+                      data-magnetic="0.08"
                       className="flex min-h-11 items-center justify-center border border-ink/35 px-5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-ink hover:text-paper"
                     >
                       Write another
                     </button>
                     <Link
                       to="/#program"
+                      data-magnetic="0.08"
                       className="flex min-h-11 items-center justify-center bg-rubric px-5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:bg-ink"
                     >
                       Back to the programme
@@ -378,6 +401,7 @@ const Contact = () => {
                     </p>
                     <button
                       type="submit"
+                      data-magnetic="0.08"
                       className="flex min-h-12 items-center justify-center bg-rubric px-6 text-[0.6875rem] font-medium uppercase tracking-[0.18em] text-paper transition-colors hover:bg-ink"
                     >
                       Send the letter

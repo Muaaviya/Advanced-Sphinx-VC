@@ -27,27 +27,42 @@ const House = () => {
         <div>
           <h2
             id="house-title"
+            data-motion-text="words"
             className="max-w-[9ch] font-display text-[clamp(2.7rem,5vw,4.2rem)] leading-[0.94] tracking-[-0.03em]"
           >
             The house
           </h2>
-          <p className="mt-5 max-w-[47ch] text-sm leading-relaxed text-paper/75">
+          <p
+            data-reveal="fade-up"
+            className="mt-5 max-w-[47ch] text-sm leading-relaxed text-paper/75"
+          >
             Advanced Sphinx is a fictional house for rare rooms, private tables,
             and passages worth the journey. It keeps a small programme and a
             plain ledger: what the public pays, what a member pays, and what is
             still open.
           </p>
-          <p className="mt-5 max-w-[47ch] text-sm leading-relaxed text-paper/75">
+          <p
+            data-reveal="fade-up"
+            data-reveal-delay="0.06"
+            className="mt-5 max-w-[47ch] text-sm leading-relaxed text-paper/75"
+          >
             The name is the only real asset. No staff, credentials, properties,
             or affiliations are claimed.
           </p>
-          <p className="folio mt-8 text-gold">By correspondence · MMXXVI</p>
+          <p
+            data-reveal="fade-up"
+            data-reveal-delay="0.1"
+            className="folio mt-8 text-gold"
+          >
+            By correspondence · MMXXVI
+          </p>
         </div>
 
         <div className="border-t border-gold/35">
           {roles.map((role) => (
             <div
               key={role.number}
+              data-batch-reveal
               className="grid grid-cols-[2.6rem_1fr] gap-4 border-b border-gold/20 py-5 sm:grid-cols-[3.4rem_1fr] sm:gap-6"
             >
               <span className="font-display text-2xl italic text-gold">
