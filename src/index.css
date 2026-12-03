@@ -333,6 +333,17 @@
   }
 }
 
+@keyframes guestbook-seal-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+
+  50% {
+    transform: translate3d(0, -3px, 0) rotate(1.5deg);
+  }
+}
+
 @keyframes menu-panel-in {
   from {
     opacity: 0;
@@ -371,6 +382,10 @@
   [data-magnetic],
   [data-mouse-depth] {
     will-change: transform;
+  }
+
+  .guestbook-seal {
+    animation: guestbook-seal-drift 7s ease-in-out infinite;
   }
 
   .menu-panel-enter {
