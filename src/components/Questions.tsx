@@ -34,7 +34,8 @@ const questions = [
 const PlusGlyph = () => (
   <svg
     viewBox="0 0 16 16"
-    className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+    data-accordion-icon
+    className="h-4 w-4 shrink-0"
     aria-hidden="true"
   >
     <path
@@ -75,6 +76,7 @@ const Questions = () => {
           {questions.map((item) => (
             <details
               key={item.question}
+              data-accordion
               data-batch-reveal
               className="group border-b border-ink/20"
             >
@@ -84,9 +86,11 @@ const Questions = () => {
                   <PlusGlyph />
                 </span>
               </summary>
-              <p className="max-w-[66ch] pb-5 text-sm leading-relaxed text-ink-soft">
-                {item.answer}
-              </p>
+              <div data-accordion-content>
+                <p className="max-w-[66ch] pb-5 text-sm leading-relaxed text-ink-soft">
+                  {item.answer}
+                </p>
+              </div>
             </details>
           ))}
         </div>

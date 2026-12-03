@@ -232,6 +232,105 @@ const initScrollReveals = (root: HTMLElement) => {
   });
 };
 
+const initAccordions = (root: HTMLElement) => {
+  const cleanups: Array<() => void> = [];
+  const controllers: Array<{
+    element: HTMLDetailsElement;
+    isOpen: () => boolean;
+    close: () => void;
+  }> = [];
+
+  root
+    .querySelectorAll<HTMLDetailsElement>("[data-accordion]")
+    .forEach((details) => {
+      const summary = details.querySelector<HTMLElement>("summary");
+      const content = details.querySelector<HTMLElement>(
+        "[data-accordion-content]",
+      );
+      if (!summary || !content) return;
+
+      let isOpen = details.open;
+
+      details.dataset.accordionState = isOpen ? "open" : "closed";
+      content.style.overflow = "hidden";
+
+      const settle = (open: boolean) => {
+        details.open = open;
+        details.dataset.accordionState = open ? "open" : "closed";
+        content.style.height = open ? "auto" : "";
+        content.style.opacity = open ? "1" : "";
+        content.style.willChange = "";
+        ScrollTrigger.refresh();
+      };
+
+      const animate = (open: boolean) => {
+        isOpen = open;
+        details.dataset.accordionState = open ? "open" : "closed";
+        content.style.willChange = "height, opacity";
+
+        const wasClosed = !details.open;
+        const currentHeight = wasClosed
+          ? 0
+          : content.getBoundingClientRect().height;
+        const currentOpacity = wasClosed
+          ? 0
+          : Number.parseFloat(window.getComputedStyle(content).opacity) || 0;
+
+        gsap.killTweensOf(content);
+
+        if (open) {
+          details.open = true;
+          gsap.set(content, { height: currentHeight, opacity: currentOpacity });
+        }
+
+        gsap.fromTo(
+          content,
+          { height: currentHeight, opacity: currentOpacity },
+          {
+            height: open ? content.scrollHeight : 0,
+            opacity: open ? 1 : 0,
+            duration: 0.26,
+            ease: "power2.out",
+            overwrite: true,
+            onComplete: () => settle(open),
+          },
+        );
+      };
+
+      controllers.push({
+        element: details,
+        isOpen: () => isOpen,
+        close: () => animate(false),
+      });
+
+      const handleClick = (event: MouseEvent) => {
+        event.preventDefault();
+
+        if (!isOpen) {
+          controllers.forEach((controller) => {
+            if (controller.element !== details && controller.isOpen()) {
+              controller.close();
+            }
+          });
+        }
+
+        animate(!isOpen);
+      };
+
+      summary.addEventListener("click", handleClick);
+
+      cleanups.push(() => {
+        summary.removeEventListener("click", handleClick);
+        gsap.killTweensOf(content);
+        content.style.willChange = "";
+        gsap.set(content, { clearProps: "height,opacity,overflow" });
+        delete details.dataset.accordionState;
+      });
+    });
+
+  return () => cleanups.forEach((cleanup) => cleanup());
+};
+
 const initInteractive = (root: HTMLElement) => {
   if (pointerIsCoarse()) return () => {};
 
@@ -364,12 +463,14 @@ const Motion = () => {
     const root = document.getElementById("main-content");
     if (!root) return;
 
+    let cleanupAccordions: (() => void) | undefined;
     let cleanupInteractive: (() => void) | undefined;
 
     const context = gsap.context(() => {
       initHero(root);
       initTextReveals(root);
       initScrollReveals(root);
+      cleanupAccordions = initAccordions(root);
       cleanupInteractive = initInteractive(document.body);
     }, root);
 
@@ -377,6 +478,7 @@ const Motion = () => {
 
     return () => {
       window.cancelAnimationFrame(frame);
+      cleanupAccordions?.();
       cleanupInteractive?.();
       context.revert();
     };
