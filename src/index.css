@@ -344,7 +344,6 @@
   }
 }
 
-@keyframes menu-panel-in {
 .nav-menu-sheet {
   clip-path: inset(0);
   will-change: clip-path;
@@ -460,8 +459,6 @@
     animation: guestbook-seal-drift 7s ease-in-out infinite;
   }
 
-  .menu-panel-enter {
-    animation: menu-panel-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
   .nav-menu[data-state="open"] .nav-menu-sheet {
     animation: nav-menu-sheet-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
