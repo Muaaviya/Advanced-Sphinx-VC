@@ -29,6 +29,7 @@ const PageLoader = () => {
   const stageRef = useRef<HTMLDivElement>(null);
   const floatRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
   const coverRef = useRef<HTMLDivElement>(null);
   const ribbonRef = useRef<HTMLDivElement>(null);
   const crestRef = useRef<HTMLDivElement>(null);
@@ -46,6 +47,7 @@ const PageLoader = () => {
     const stage = stageRef.current;
     const float = floatRef.current;
     const tilt = tiltRef.current;
+    const page = pageRef.current;
     const cover = coverRef.current;
     const ribbon = ribbonRef.current;
     const crest = crestRef.current;
@@ -60,6 +62,7 @@ const PageLoader = () => {
       !stage ||
       !float ||
       !tilt ||
+      !page ||
       !cover ||
       !ribbon ||
       !crest ||
@@ -188,6 +191,20 @@ const PageLoader = () => {
       };
     }
 
+    const centerSpread = () => {
+      const currentX = Number(gsap.getProperty(tilt, "x")) || 0;
+      const coverRect = cover.getBoundingClientRect();
+      const pageRect = page.getBoundingClientRect();
+      const stageRect = stage.getBoundingClientRect();
+      const spreadCenter =
+        (Math.min(coverRect.left, pageRect.left) +
+          Math.max(coverRect.right, pageRect.right)) /
+        2;
+      const targetCenter = stageRect.left + stageRect.width / 2;
+      const nextX = Math.max(0, currentX + targetCenter - spreadCenter);
+      gsap.set(tilt, { x: nextX });
+    };
+
     const finish = () => {
       if (exitStartedRef.current) return;
       exitStartedRef.current = true;
@@ -215,7 +232,12 @@ const PageLoader = () => {
         )
         .to(
           cover,
-          { rotateY: -158, duration: 0.64, ease: "power4.inOut" },
+          {
+            rotateY: -158,
+            duration: 0.64,
+            ease: "power4.inOut",
+            onUpdate: centerSpread,
+          },
           0.14,
         )
         .to(
@@ -224,8 +246,9 @@ const PageLoader = () => {
             rotateY: compact ? 5 : 9,
             rotateX: 1,
             scale: compact ? 0.8 : 1.04,
-            duration: 0.9,
+            duration: 0.64,
             ease: "power3.inOut",
+            onComplete: centerSpread,
           },
           0.14,
         )
@@ -330,7 +353,7 @@ const PageLoader = () => {
                   <div className="loader-spine" />
                   <div className="loader-page-edge" />
 
-                  <div className="loader-page">
+                  <div ref={pageRef} className="loader-page">
                     <div className="flex h-full flex-col px-5 py-6 sm:px-7 sm:py-8">
                       <p className="folio text-gold-deep">Plate I</p>
 
