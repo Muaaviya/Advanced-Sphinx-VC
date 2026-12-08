@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import CustomCursor from "./components/CustomCursor";
 import Motion from "./components/Motion";
 import PageLoader from "./components/PageLoader";
 import PageTransition from "./components/PageTransition";
@@ -21,6 +22,7 @@ const App = () => (
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    <CustomCursor />
   </BrowserRouter>
 );
 
