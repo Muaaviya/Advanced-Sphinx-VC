@@ -232,6 +232,96 @@ const initScrollReveals = (root: HTMLElement) => {
   });
 };
 
+const initFooter = (footer: HTMLElement) => {
+  const grid = footer.querySelector<HTMLElement>("[data-footer-grid]");
+  const rule = footer.querySelector<HTMLElement>("[data-footer-rule]");
+  const title = footer.querySelector<HTMLElement>("[data-footer-title]");
+  const contents = footer.querySelector<HTMLElement>("[data-footer-contents]");
+  const items = footer.querySelectorAll<HTMLElement>("[data-footer-item]");
+  const wordmark = footer.querySelector<HTMLElement>("[data-footer-wordmark]");
+
+  if (rule) {
+    gsap.fromTo(
+      rule,
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        transformOrigin: "left center",
+        duration: 1.1,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: grid ?? footer,
+          start: "top 88%",
+          once: true,
+        },
+      },
+    );
+  }
+
+  if (title) {
+    gsap.fromTo(
+      title,
+      { y: 32, autoAlpha: 0, filter: "blur(8px)" },
+      {
+        y: 0,
+        autoAlpha: 1,
+        filter: "blur(0px)",
+        duration: 1.05,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: title,
+          start: "top 88%",
+          once: true,
+        },
+      },
+    );
+  }
+
+  if (contents) {
+    gsap.from(contents, {
+      y: 18,
+      autoAlpha: 0,
+      duration: 0.9,
+      delay: 0.08,
+      ease: "power4.out",
+      scrollTrigger: {
+        trigger: contents,
+        start: "top 90%",
+        once: true,
+      },
+    });
+  }
+
+  if (items.length) {
+    gsap.from(items, {
+      y: 22,
+      autoAlpha: 0,
+      duration: 0.9,
+      stagger: 0.08,
+      ease: "power4.out",
+      scrollTrigger: {
+        trigger: grid ?? footer,
+        start: "top 84%",
+        once: true,
+      },
+    });
+  }
+
+  if (wordmark) {
+    gsap.from(wordmark, {
+      yPercent: 18,
+      autoAlpha: 0,
+      duration: 1.15,
+      ease: "power4.out",
+      scrollTrigger: {
+        trigger: wordmark,
+        start: "top 96%",
+        once: true,
+      },
+    });
+  }
+};
+
 const initAccordions = (root: HTMLElement) => {
   const cleanups: Array<() => void> = [];
   const controllers: Array<{
@@ -463,6 +553,8 @@ const Motion = () => {
     const root = document.getElementById("main-content");
     if (!root) return;
 
+    const footer = document.querySelector<HTMLElement>("[data-footer]");
+
     let cleanupAccordions: (() => void) | undefined;
     let cleanupInteractive: (() => void) | undefined;
 
@@ -470,6 +562,7 @@ const Motion = () => {
       initHero(root);
       initTextReveals(root);
       initScrollReveals(root);
+      if (footer) initFooter(footer);
       cleanupAccordions = initAccordions(root);
       cleanupInteractive = initInteractive(document.body);
     }, root);
